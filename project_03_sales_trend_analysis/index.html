@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 03 — Sales Trend &amp; Customer Churn Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← Back to Portfolio Hub</a>
+      <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
+    </div>
+
+    <header class="hero">
+      <span class="eyebrow">Project 03 · Business Intelligence &amp; RFM</span>
+      <h1>Customer Churn &amp; E-Commerce Sales Trend Analysis</h1>
+      <p>End-to-end analysis of 3,000 orders across 2024–2025 featuring date extraction, RFM customer segmentation, pivot tables, MoM/rolling trends, churn diagnostics, and executive recommendations.</p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">Total Revenue</div><div class="value">$1,266,085</div><div class="sub">+2.41% YoY growth</div></div>
+      <div class="kpi"><div class="label">Total Profit</div><div class="value">$415,673</div><div class="sub">32.83% margin</div></div>
+      <div class="kpi"><div class="label">Avg Order Value</div><div class="value">$422.03</div><div class="sub">Peak: Dec 2024 ($88.4K)</div></div>
+      <div class="kpi"><div class="label">Churn Rate (&gt;120d)</div><div class="value">45.57%</div><div class="sub warn">632 unique customers</div></div>
+    </section>
+
+    <div class="grid-2">
+      <figure class="chart-card" data-title="Monthly Revenue, 3-Month Rolling Trend &amp; Profit">
+        <img src="outputs/01_monthly_revenue_trend.png" alt="Monthly revenue trend" />
+        <figcaption class="cap">01 · Monthly Revenue &amp; Profit Trend</figcaption>
+      </figure>
+      <figure class="chart-card" data-title="Pivot Heatmap: Revenue ($K) by Region × Category">
+        <img src="outputs/02_segment_region_pivot_heatmap.png" alt="Pivot heatmap" />
+        <figcaption class="cap">02 · Region × Category Pivot Heatmap</figcaption>
+      </figure>
+      <figure class="chart-card" data-title="Revenue &amp; Profit by Product Category">
+        <img src="outputs/03_category_revenue_profit.png" alt="Category revenue and profit" />
+        <figcaption class="cap">03 · Category Revenue vs. Profit</figcaption>
+      </figure>
+      <figure class="chart-card" data-title="Customer Retention &amp; Churn Risk Overview">
+        <img src="outputs/04_customer_churn_analysis.png" alt="Customer churn analysis" />
+        <figcaption class="cap">04 · Customer Churn &amp; Recency</figcaption>
+      </figure>
+    </div>
+
+    <section class="card">
+      <h2>Customer Segment &amp; Churn Breakdown</h2>
+      <table>
+        <thead><tr><th>Segment</th><th class="num">Customers</th><th class="num">Churn Rate</th><th class="num">Total Revenue</th><th class="num">Avg LTV</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Enterprise</strong></td><td class="num">89</td><td class="num">33.71%</td><td class="num">$473,157</td><td class="num">$5,316.37</td></tr>
+          <tr><td><strong>SMB</strong></td><td class="num">213</td><td class="num">39.91%</td><td class="num">$458,878</td><td class="num">$2,154.36</td></tr>
+          <tr><td><strong>Consumer</strong></td><td class="num">330</td><td class="num">52.42%</td><td class="num">$334,051</td><td class="num">$1,012.27</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Actionable Business Recommendations</h2>
+      <div class="recs">
+        <div class="rec"><strong>1. 90-Day Win-Back Campaign</strong><p>Automate Day-60 reminders and Day-90 10% loyalty offers before customers cross 120 days inactive.</p></div>
+        <div class="rec"><strong>2. Bundle High-Margin Software</strong><p>Pair top-profit Software with top-revenue Electronics to lift margin above 32.8%.</p></div>
+        <div class="rec"><strong>3. Q4 Inventory Readiness</strong><p>Lock stock 6–8 weeks before December peak ($88,351) and front-load October retargeting.</p></div>
+        <div class="rec"><strong>4. Protect Enterprise &amp; North</strong><p>Add proactive account check-ins for Enterprise/SMB buyers inactive past 60 days.</p></div>
+        <div class="rec"><strong>5. Cap Blanket Discounts</strong><p>Keep general promos at 10–15%; reserve 20–25% strictly for retention or high-margin bundles.</p></div>
+      </div>
+    </section>
+
+    <footer>Project 03 · Sales Trend &amp; Churn Analysis • Standalone HTML &amp; CSS</footer>
+  </div>
+
+  <div class="lightbox" id="lb">
+    <div class="lb-box">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-foot"><span id="lbTitle"></span><button class="lb-close" id="lbClose" type="button">Close ✕</button></div>
+    </div>
+  </div>
+  <script>
+    const b = document.getElementById("themeBtn");
+    b.onclick = () => { const d = document.body.classList.toggle("dark"); b.textContent = d ? "☀️ Light" : "🌙 Dark"; };
+    const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbTitle = document.getElementById("lbTitle");
+    document.querySelectorAll(".chart-card").forEach(c => c.onclick = () => {
+      lbImg.src = c.querySelector("img").src; lbTitle.textContent = c.dataset.title; lb.classList.add("open");
+    });
+    document.getElementById("lbClose").onclick = () => lb.classList.remove("open");
+    lb.onclick = e => { if (e.target === lb) lb.classList.remove("open"); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+  </script>
+</body>
+</html>

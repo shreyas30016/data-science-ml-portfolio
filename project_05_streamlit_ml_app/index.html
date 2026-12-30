@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 05 — Streamlit Interactive ML Web App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← Back to Portfolio Hub</a>
+      <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
+    </div>
+
+    <header class="hero">
+      <span class="eyebrow">Project 05 · Streamlit + joblib Deployment</span>
+      <h1>Interactive Machine Learning Web App</h1>
+      <p>Deploys both trained Scikit-Learn models from Project 04 into a custom-styled Streamlit dashboard featuring interactive sliders, real-time predictions, confidence ranges, and model evaluation plots.</p>
+    </header>
+
+    <section class="grid-3">
+      <article class="card">
+        <span class="badge">Tab 1</span>
+        <h2>Titanic Survival Classifier</h2>
+        <p>Interactive passenger inputs (class, sex, age, family size, fare, port) with real-time survival verdict, probability bar, and input payload preview.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Tab 2</span>
+        <h2>House Price Predictor</h2>
+        <p>Adjust living area, bedrooms, bathrooms, age, distance to city, and neighborhood score to get an instant price estimate with ± RMSE confidence range.</p>
+      </article>
+      <article class="card">
+        <span class="badge">Tab 3</span>
+        <h2>Model Evaluation</h2>
+        <p>Side-by-side hold-out metrics (Accuracy, Precision, Recall, F1, AUC, MSE, RMSE, MAE, R²) with embedded Confusion Matrix and Residual plots.</p>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Launch the Live Streamlit App</h2>
+        <p>Run this command in PowerShell to start the interactive web server locally:</p>
+        <div class="cmd-box">
+          <code id="cmd">py -m streamlit run app.py</code>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Synced Model Artifacts (<code>models/</code>)</h2>
+        <ul class="artifact-list">
+          <li><span><code>survival_classifier.joblib</code></span><span class="ok">✓ Ready</span></li>
+          <li><span><code>house_price_regressor.joblib</code></span><span class="ok">✓ Ready</span></li>
+          <li><span><code>evaluation_metrics.json</code></span><span class="ok">✓ Ready</span></li>
+          <li><span><code>01_classification_confusion_matrix.png</code></span><span class="ok">✓ Ready</span></li>
+          <li><span><code>02_house_price_regression.png</code></span><span class="ok">✓ Ready</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>Project 05 · Streamlit Interactive ML Web App • Standalone HTML &amp; CSS Overview</footer>
+  </div>
+  <script>
+    const b = document.getElementById("themeBtn");
+    b.onclick = () => { const d = document.body.classList.toggle("dark"); b.textContent = d ? "☀️ Light" : "🌙 Dark"; };
+    const c = document.getElementById("copyBtn");
+    c.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("cmd").textContent);
+        c.textContent = "Copied ✓";
+        setTimeout(() => (c.textContent = "Copy"), 1600);
+      } catch { c.textContent = "Select & Copy"; }
+    };
+  </script>
+</body>
+</html>

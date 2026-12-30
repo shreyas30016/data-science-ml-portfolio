@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 01 — Titanic Exploratory Data Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← Back to Portfolio Hub</a>
+      <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
+    </div>
+
+    <header class="hero">
+      <span class="eyebrow">Project 01 · Pandas &amp; Data Cleaning</span>
+      <h1>Exploratory Data Analysis (EDA) on Titanic</h1>
+      <p>Comprehensive DataFrame inspection, missing-value imputation, duplicate removal, and survival aggregation across gender, passenger class, age group, embarkation town, and fare quartiles.</p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">Raw Dataset</div><div class="value">891 × 15</div><div class="sub">rows × columns</div></div>
+      <div class="kpi"><div class="label">Cleaned Dataset</div><div class="value">784 × 17</div><div class="sub">107 duplicates removed</div></div>
+      <div class="kpi"><div class="label">Missing Values</div><div class="value">0 Left</div><div class="sub">Down from 869 missing cells</div></div>
+      <div class="kpi"><div class="label">Overall Survival</div><div class="value">41.20%</div><div class="sub">323 survivors</div></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Missing Values Handled (Before Cleaning)</h2>
+        <table>
+          <thead><tr><th>Column</th><th class="num">Missing</th><th class="num">%</th><th>Strategy</th></tr></thead>
+          <tbody>
+            <tr><td><code>deck</code></td><td class="num">688</td><td class="num">77.22%</td><td>Dropped (&gt;60%)</td></tr>
+            <tr><td><code>age</code></td><td class="num">177</td><td class="num">19.87%</td><td>Group median (class, sex)</td></tr>
+            <tr><td><code>embarked</code></td><td class="num">2</td><td class="num">0.22%</td><td>Mode imputation</td></tr>
+            <tr><td><code>embark_town</code></td><td class="num">2</td><td class="num">0.22%</td><td>Mode imputation</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Survival Rate by Sex</h2>
+        <table>
+          <thead><tr><th>Sex</th><th class="num">Count</th><th class="num">Avg Fare</th><th>Survival Rate</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Female</strong></td><td class="num">293</td><td class="num">$46.15</td><td><div class="bar-wrap"><div class="track"><div class="fill" style="width:74.06%"></div></div><span>74.06%</span></div></td></tr>
+            <tr><td><strong>Male</strong></td><td class="num">491</td><td class="num">$27.89</td><td><div class="bar-wrap"><div class="track"><div class="fill warn" style="width:21.59%"></div></div><span>21.59%</span></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Survival by Passenger Class</h2>
+        <table>
+          <thead><tr><th>Class</th><th class="num">Count</th><th class="num">Median Fare</th><th>Survival Rate</th></tr></thead>
+          <tbody>
+            <tr><td>1st Class</td><td class="num">214</td><td class="num">$60.29</td><td><div class="bar-wrap"><div class="track"><div class="fill" style="width:63.08%"></div></div><span>63.08%</span></div></td></tr>
+            <tr><td>2nd Class</td><td class="num">165</td><td class="num">$18.75</td><td><div class="bar-wrap"><div class="track"><div class="fill" style="width:50.91%"></div></div><span>50.91%</span></div></td></tr>
+            <tr><td>3rd Class</td><td class="num">405</td><td class="num">$8.05</td><td><div class="bar-wrap"><div class="track"><div class="fill warn" style="width:25.68%"></div></div><span>25.68%</span></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Survival by Age Group</h2>
+        <table>
+          <thead><tr><th>Age Group</th><th class="num">Count</th><th>Survival Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Child (0–12)</td><td class="num">68</td><td><div class="bar-wrap"><div class="track"><div class="fill" style="width:57.35%"></div></div><span>57.35%</span></div></td></tr>
+            <tr><td>Teen (13–18)</td><td class="num">67</td><td><div class="bar-wrap"><div class="track"><div class="fill" style="width:44.78%"></div></div><span>44.78%</span></div></td></tr>
+            <tr><td>Young Adult (19–35)</td><td class="num">415</td><td><div class="bar-wrap"><div class="track"><div class="fill" style="width:40.24%"></div></div><span>40.24%</span></div></td></tr>
+            <tr><td>Adult (36–55)</td><td class="num">194</td><td><div class="bar-wrap"><div class="track"><div class="fill warn" style="width:38.66%"></div></div><span>38.66%</span></div></td></tr>
+            <tr><td>Senior (56+)</td><td class="num">40</td><td><div class="bar-wrap"><div class="track"><div class="fill warn" style="width:30%"></div></div><span>30.00%</span></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Survival by Fare Quartile</h2>
+      <table>
+        <thead><tr><th>Quartile</th><th class="num">Passengers</th><th class="num">Fare Range</th><th>Survival Rate</th></tr></thead>
+        <tbody>
+          <tr><td>Q1 (Lowest)</td><td class="num">196</td><td class="num">$0.00 – $8.05</td><td><div class="bar-wrap"><div class="track"><div class="fill warn" style="width:22.96%"></div></div><span>22.96%</span></div></td></tr>
+          <tr><td>Q2 (Low-Mid)</td><td class="num">196</td><td class="num">$8.05 – $15.90</td><td><div class="bar-wrap"><div class="track"><div class="fill warn" style="width:34.69%"></div></div><span>34.69%</span></div></td></tr>
+          <tr><td>Q3 (Mid-High)</td><td class="num">196</td><td class="num">$15.90 – $34.02</td><td><div class="bar-wrap"><div class="track"><div class="fill" style="width:45.92%"></div></div><span>45.92%</span></div></td></tr>
+          <tr><td>Q4 (Highest)</td><td class="num">196</td><td class="num">$34.38 – $512.33</td><td><div class="bar-wrap"><div class="track"><div class="fill" style="width:61.22%"></div></div><span>61.22%</span></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Key Statistical Takeaways &amp; Outputs</h2>
+      <ul class="takeaways">
+        <li><strong>Gender was the strongest survival factor:</strong> Female survival (74.06%) was more than 3× higher than male survival (21.59%).</li>
+        <li><strong>Passenger class &amp; fare strongly correlated with survival:</strong> 1st class (63.08%) and Q4 fare quartile (61.22%) dramatically outperformed 3rd class (25.68%) and Q1 (22.96%).</li>
+        <li><strong>Children received priority:</strong> Passengers aged 0–12 survived at 57.35% vs. 30.00% for seniors (56+).</li>
+      </ul>
+      <div class="links-row">
+        <a class="pill-link" href="titanic_eda.py">View Python Script</a>
+        <a class="pill-link" href="outputs/titanic_cleaned.csv">Cleaned CSV</a>
+        <a class="pill-link" href="outputs/eda_report.md">Markdown Report</a>
+      </div>
+    </section>
+
+    <footer>Project 01 · Titanic EDA • Standalone HTML &amp; CSS Report</footer>
+  </div>
+  <script>
+    const b = document.getElementById("themeBtn");
+    b.onclick = () => { const d = document.body.classList.toggle("dark"); b.textContent = d ? "☀️ Light" : "🌙 Dark"; };
+  </script>
+</body>
+</html>

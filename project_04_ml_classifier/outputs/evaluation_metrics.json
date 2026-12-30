@@ -1,0 +1,100 @@
+{
+  "classification": {
+    "best_model": "Logistic Regression",
+    "feature_cols": [
+      "pclass",
+      "sex",
+      "age",
+      "sibsp",
+      "parch",
+      "fare",
+      "embarked",
+      "family_size",
+      "is_alone"
+    ],
+    "models": {
+      "Decision Tree": {
+        "accuracy": 0.8025,
+        "precision": 0.7931,
+        "recall": 0.7077,
+        "f1": 0.748,
+        "roc_auc": 0.8522,
+        "confusion_matrix": [
+          [
+            80,
+            12
+          ],
+          [
+            19,
+            46
+          ]
+        ]
+      },
+      "Logistic Regression": {
+        "accuracy": 0.828,
+        "precision": 0.7969,
+        "recall": 0.7846,
+        "f1": 0.7907,
+        "roc_auc": 0.8909,
+        "confusion_matrix": [
+          [
+            79,
+            13
+          ],
+          [
+            14,
+            51
+          ]
+        ]
+      },
+      "Random Forest": {
+        "accuracy": 0.828,
+        "precision": 0.88,
+        "recall": 0.6769,
+        "f1": 0.7652,
+        "roc_auc": 0.8889,
+        "confusion_matrix": [
+          [
+            86,
+            6
+          ],
+          [
+            21,
+            44
+          ]
+        ]
+      }
+    },
+    "train_size": 627,
+    "test_size": 157,
+    "model_file": "survival_classifier.joblib"
+  },
+  "regression": {
+    "best_model": "Linear Regression",
+    "feature_cols": [
+      "sqft",
+      "bedrooms",
+      "bathrooms",
+      "house_age",
+      "distance_km",
+      "neighborhood_score"
+    ],
+    "models": {
+      "Linear Regression": {
+        "mse": 709426387.37,
+        "rmse": 26635.06,
+        "mae": 20757.33,
+        "r2": 0.9552
+      },
+      "Decision Tree Regressor": {
+        "mse": 3606337659.65,
+        "rmse": 60052.79,
+        "mae": 48332.54,
+        "r2": 0.7723
+      }
+    },
+    "train_size": 960,
+    "test_size": 240,
+    "model_file": "house_price_regressor.joblib"
+  }
+}

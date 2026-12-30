@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 04 — ML Classifier &amp; Regressor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← Back to Portfolio Hub</a>
+      <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
+    </div>
+
+    <header class="hero">
+      <span class="eyebrow">Project 04 · Scikit-Learn Supervised ML</span>
+      <h1>First Machine Learning Classifier &amp; Regressor</h1>
+      <p>End-to-end Scikit-Learn pipelines with train/test splits, imputation, scaling, one-hot encoding, model benchmarking, Confusion Matrix, Accuracy, MSE/RMSE/R² evaluation, and <code>joblib</code> export.</p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><div class="label">Best Classifier</div><div class="value">Logistic Reg.</div><div class="sub">F1: 0.7907 · AUC: 0.8909</div></div>
+      <div class="kpi"><div class="label">Test Accuracy</div><div class="value">82.80%</div><div class="sub">80/20 stratified split</div></div>
+      <div class="kpi"><div class="label">Best Regressor</div><div class="value">Linear Reg.</div><div class="sub">RMSE: $26,635</div></div>
+      <div class="kpi"><div class="label">Regression R²</div><div class="value">0.9552</div><div class="sub">MSE: 709,426,387</div></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Part A — Classification (Titanic Survival)</h2>
+        <table>
+          <thead><tr><th>Model</th><th class="num">Accuracy</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">AUC</th></tr></thead>
+          <tbody>
+            <tr class="best"><td>Logistic Regression ★</td><td class="num">0.8280</td><td class="num">0.7969</td><td class="num">0.7846</td><td class="num">0.7907</td><td class="num">0.8909</td></tr>
+            <tr><td>Random Forest</td><td class="num">0.8280</td><td class="num">0.8800</td><td class="num">0.6769</td><td class="num">0.7652</td><td class="num">0.8889</td></tr>
+            <tr><td>Decision Tree</td><td class="num">0.8025</td><td class="num">0.7931</td><td class="num">0.7077</td><td class="num">0.7480</td><td class="num">0.8522</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Part B — Regression (House Price Prediction)</h2>
+        <table>
+          <thead><tr><th>Model</th><th class="num">MSE</th><th class="num">RMSE</th><th class="num">MAE</th><th class="num">R²</th></tr></thead>
+          <tbody>
+            <tr class="best"><td>Linear Regression ★</td><td class="num">709,426,387</td><td class="num">$26,635</td><td class="num">$20,757</td><td class="num">0.9552</td></tr>
+            <tr><td>Decision Tree Regressor</td><td class="num">3,606,337,660</td><td class="num">$60,053</td><td class="num">$48,333</td><td class="num">0.7723</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <figure class="chart-card" data-title="Confusion Matrix &amp; Classifier Comparison">
+        <img src="outputs/01_classification_confusion_matrix.png" alt="Confusion matrix" />
+        <figcaption class="cap">01 · Confusion Matrix &amp; Classifier Comparison</figcaption>
+      </figure>
+      <figure class="chart-card" data-title="Actual vs. Predicted House Prices &amp; Residuals">
+        <img src="outputs/02_house_price_regression.png" alt="Regression plot" />
+        <figcaption class="cap">02 · Actual vs. Predicted &amp; Residuals</figcaption>
+      </figure>
+    </div>
+
+    <footer>Project 04 · ML Classifier &amp; Regressor • Standalone HTML &amp; CSS</footer>
+  </div>
+
+  <div class="lightbox" id="lb">
+    <div class="lb-box">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-foot"><span id="lbTitle"></span><button class="lb-close" id="lbClose" type="button">Close ✕</button></div>
+    </div>
+  </div>
+  <script>
+    const b = document.getElementById("themeBtn");
+    b.onclick = () => { const d = document.body.classList.toggle("dark"); b.textContent = d ? "☀️ Light" : "🌙 Dark"; };
+    const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbTitle = document.getElementById("lbTitle");
+    document.querySelectorAll(".chart-card").forEach(c => c.onclick = () => {
+      lbImg.src = c.querySelector("img").src; lbTitle.textContent = c.dataset.title; lb.classList.add("open");
+    });
+    document.getElementById("lbClose").onclick = () => lb.classList.remove("open");
+    lb.onclick = e => { if (e.target === lb) lb.classList.remove("open"); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+  </script>
+</body>
+</html>

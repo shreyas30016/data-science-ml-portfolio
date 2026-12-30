@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 02 — Data Visualization Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← Back to Portfolio Hub</a>
+      <button class="btn" id="themeBtn" type="button">🌙 Dark</button>
+    </div>
+
+    <header class="hero">
+      <span class="eyebrow">Project 02 · Matplotlib &amp; Seaborn</span>
+      <h1>Data Visualization &amp; Storytelling Gallery</h1>
+      <p>Six publication-ready 300 DPI charts crafted with custom color palettes, clean formatting, annotations, and visual hierarchy. Click any chart to inspect it full-screen.</p>
+    </header>
+
+    <div class="palette-strip">
+      <span class="swatch"><span class="dot" style="background:#1E3A8A"></span>Primary #1E3A8A</span>
+      <span class="swatch"><span class="dot" style="background:#0D9488"></span>Teal #0D9488</span>
+      <span class="swatch"><span class="dot" style="background:#F59E0B"></span>Amber #F59E0B</span>
+      <span class="swatch"><span class="dot" style="background:#E11D48"></span>Crimson #E11D48</span>
+      <span class="swatch"><span class="dot" style="background:#64748B"></span>Slate #64748B</span>
+    </div>
+
+    <section class="gallery">
+      <article class="chart-card" data-title="01 · Bar Charts — Survival by Class, Gender &amp; Port">
+        <img src="outputs/01_bar_chart_survival.png" alt="Bar chart survival" />
+        <div class="meta"><h3>01 · Bar Charts</h3><p>Grouped survival rates across class &amp; gender plus embarkation counts.</p></div>
+      </article>
+      <article class="chart-card" data-title="02 · Scatter Plot — Age vs. Fare (Symlog Scale)">
+        <img src="outputs/02_scatter_age_fare.png" alt="Scatter plot age vs fare" />
+        <div class="meta"><h3>02 · Scatter Plot</h3><p>Age vs. ticket fare colored by survival outcome and shaped by class.</p></div>
+      </article>
+      <article class="chart-card" data-title="03 · Histograms &amp; KDE Distributions">
+        <img src="outputs/03_histograms_distributions.png" alt="Histograms with KDE" />
+        <div class="meta"><h3>03 · Histograms &amp; KDE</h3><p>Overlaid density curves comparing survivors and non-survivors.</p></div>
+      </article>
+      <article class="chart-card" data-title="04 · Box Plots — Quartiles &amp; Outliers">
+        <img src="outputs/04_boxplots_outliers.png" alt="Box plots" />
+        <div class="meta"><h3>04 · Box Plots</h3><p>Age spread by class/survival and ticket fare dispersion by class.</p></div>
+      </article>
+      <article class="chart-card" data-title="05 · Correlation Matrix Heatmap">
+        <img src="outputs/05_correlation_heatmap.png" alt="Correlation heatmap" />
+        <div class="meta"><h3>05 · Correlation Heatmap</h3><p>Annotated diverging heatmap with masked upper triangle.</p></div>
+      </article>
+      <article class="chart-card" data-title="06 · Multi-Panel Storytelling Dashboard">
+        <img src="outputs/06_storytelling_dashboard.png" alt="Storytelling dashboard" />
+        <div class="meta"><h3>06 · Storytelling Dashboard</h3><p>Combined 2×2 visual narrative summarizing the key survival drivers.</p></div>
+      </article>
+    </section>
+
+    <footer>Project 02 · Data Visualization Gallery • Standalone HTML &amp; CSS</footer>
+  </div>
+
+  <div class="lightbox" id="lb">
+    <div class="lb-box">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-foot"><span id="lbTitle"></span><button class="lb-close" id="lbClose" type="button">Close ✕</button></div>
+    </div>
+  </div>
+  <script>
+    const b = document.getElementById("themeBtn");
+    b.onclick = () => { const d = document.body.classList.toggle("dark"); b.textContent = d ? "☀️ Light" : "🌙 Dark"; };
+    const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbTitle = document.getElementById("lbTitle");
+    document.querySelectorAll(".chart-card").forEach(c => c.onclick = () => {
+      lbImg.src = c.querySelector("img").src; lbTitle.textContent = c.dataset.title; lb.classList.add("open");
+    });
+    document.getElementById("lbClose").onclick = () => lb.classList.remove("open");
+    lb.onclick = e => { if (e.target === lb) lb.classList.remove("open"); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+  </script>
+</body>
+</html>

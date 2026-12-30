@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Science &amp; ML Portfolio Dashboard (Projects 01–05)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">DS</span>
+        <span>Data Science &amp; ML Portfolio</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#p01">P01 EDA</a>
+        <a class="nav-link" href="#p02">P02 Visuals</a>
+        <a class="nav-link" href="#p03">P03 Sales</a>
+        <a class="nav-link" href="#p04">P04 ML</a>
+        <a class="nav-link" href="#p05">P05 App</a>
+        <button class="theme-toggle" id="themeToggle" type="button">🌙 Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="hero-dot"></span>
+        All 5 Portfolio Projects Completed &amp; Verified
+      </div>
+      <h1>End-to-End Data Science &amp; Machine Learning Showcase</h1>
+      <p>
+        A visual hub uniting exploratory data analysis, publication-quality Matplotlib &amp; Seaborn charts,
+        e-commerce sales &amp; churn intelligence, supervised ML models, and an interactive Streamlit web app.
+        Click any chart to zoom in.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="value">5 / 5</div>
+          <div class="label">Projects Completed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">12</div>
+          <div class="label">High-Res Charts (300 DPI)</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">$1.27M</div>
+          <div class="label">E-Commerce Revenue Analyzed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">82.8%</div>
+          <div class="label">Best Classifier Accuracy</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">0.955</div>
+          <div class="label">Regression R² Score</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Filter Bar -->
+    <div class="filter-bar" role="tablist" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all" type="button">All Projects</button>
+      <button class="filter-btn" data-filter="p01" type="button">01 · Titanic EDA</button>
+      <button class="filter-btn" data-filter="p02" type="button">02 · Data Visualization</button>
+      <button class="filter-btn" data-filter="p03" type="button">03 · Sales &amp; Churn</button>
+      <button class="filter-btn" data-filter="p04" type="button">04 · ML Models</button>
+      <button class="filter-btn" data-filter="p05" type="button">05 · Streamlit App</button>
+    </div>
+
+    <!-- ================================================================
+         PROJECT 01: TITANIC EDA
+         ================================================================ -->
+    <section class="project-card" id="p01" data-project="p01">
+      <div class="project-header">
+        <div class="project-title-group">
+          <div class="project-num">01</div>
+          <div>
+            <div class="project-tag">Pandas &amp; Data Cleaning</div>
+            <h2>Exploratory Data Analysis (EDA) on Titanic</h2>
+          </div>
+        </div>
+        <a class="status-pill" href="project_01_titanic_eda/index.html" style="text-decoration:none;">Open Project 01 Page ↗</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Raw → Cleaned Rows</div>
+          <div class="kpi-value">891 → 784</div>
+          <div class="kpi-sub">107 duplicates removed</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Missing Values</div>
+          <div class="kpi-value">0 Left</div>
+          <div class="kpi-sub">Median &amp; mode imputed</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Overall Survival</div>
+          <div class="kpi-value">41.20%</div>
+          <div class="kpi-sub">323 of 784 survived</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Top Survival Group</div>
+          <div class="kpi-value">96.77%</div>
+          <div class="kpi-sub">1st Class Female</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="table-card">
+          <h3>Survival Rate by Sex</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Sex</th>
+                <th class="num">Passengers</th>
+                <th class="num">Avg Fare</th>
+                <th>Survival Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>Female</td>
+                <td class="num">293</td>
+                <td class="num">$46.15</td>
+                <td>
+                  <div class="metric-bar">
+                    <div class="bar-track"><div class="bar-fill" style="width:74.06%"></div></div>
+                    <span>74.06%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Male</td>
+                <td class="num">491</td>
+                <td class="num">$27.89</td>
+                <td>
+                  <div class="metric-bar">
+                    <div class="bar-track"><div class="bar-fill amber" style="width:21.59%"></div></div>
+                    <span>21.59%</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <h3>Survival Rate by Passenger Class</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th class="num">Passengers</th>
+                <th class="num">Median Fare</th>
+                <th>Survival Rate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>1st Class</td>
+                <td class="num">214</td>
+                <td class="num">$60.29</td>
+                <td>
+                  <div class="metric-bar">
+                    <div class="bar-track"><div class="bar-fill" style="width:63.08%"></div></div>
+                    <span>63.08%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>2nd Class</td>
+                <td class="num">165</td>
+                <td class="num">$18.75</td>
+                <td>
+                  <div class="metric-bar">
+                    <div class="bar-track"><div class="bar-fill" style="width:50.91%"></div></div>
+                    <span>50.91%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>3rd Class</td>
+                <td class="num">405</td>
+                <td class="num">$8.05</td>
+                <td>
+                  <div class="metric-bar">
+                    <div class="bar-track"><div class="bar-fill amber" style="width:25.68%"></div></div>
+                    <span>25.68%</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="feature-pills">
+        <span class="pill">head() / info() / describe()</span>
+        <span class="pill">Group Median Imputation</span>
+        <span class="pill">Duplicate Removal</span>
+        <span class="pill">Fare Quartile Analysis</span>
+        <span class="pill">Age Group Binning</span>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PROJECT 02: DATA VISUALIZATION
+         ================================================================ -->
+    <section class="project-card" id="p02" data-project="p02">
+      <div class="project-header">
+        <div class="project-title-group">
+          <div class="project-num">02</div>
+          <div>
+            <div class="project-tag">Matplotlib &amp; Seaborn</div>
+            <h2>Data Visualization &amp; Storytelling Gallery</h2>
+          </div>
+        </div>
+        <a class="status-pill" href="project_02_data_visualization/index.html" style="text-decoration:none;">Open Project 02 Page ↗</a>
+      </div>
+
+      <div class="grid-3">
+        <figure class="chart-card" data-caption="Bar Charts — Survival Rate by Class, Gender &amp; Embarkation Port">
+          <img src="project_02_data_visualization/outputs/01_bar_chart_survival.png" alt="Bar chart of survival by class and gender" />
+          <figcaption class="chart-caption"><strong>Bar Charts</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card" data-caption="Scatter Plot — Age vs. Fare Paid Colored by Survival Outcome">
+          <img src="project_02_data_visualization/outputs/02_scatter_age_fare.png" alt="Scatter plot of age vs fare" />
+          <figcaption class="chart-caption"><strong>Scatter Plot</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card" data-caption="Histograms &amp; KDE — Age and Fare Distributions">
+          <img src="project_02_data_visualization/outputs/03_histograms_distributions.png" alt="Histograms with KDE" />
+          <figcaption class="chart-caption"><strong>Histograms &amp; KDE</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card" data-caption="Box Plots — Quartiles &amp; Outlier Analysis">
+          <img src="project_02_data_visualization/outputs/04_boxplots_outliers.png" alt="Box plots" />
+          <figcaption class="chart-caption"><strong>Box Plots</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card" data-caption="Correlation Matrix Heatmap — Titanic Features">
+          <img src="project_02_data_visualization/outputs/05_correlation_heatmap.png" alt="Correlation heatmap" />
+          <figcaption class="chart-caption"><strong>Correlation Heatmap</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card" data-caption="Multi-Panel Storytelling Dashboard">
+          <img src="project_02_data_visualization/outputs/06_storytelling_dashboard.png" alt="Storytelling dashboard" />
+          <figcaption class="chart-caption"><strong>Storytelling Dashboard</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PROJECT 03: SALES TREND & CUSTOMER CHURN
+         ================================================================ -->
+    <section class="project-card" id="p03" data-project="p03">
+      <div class="project-header">
+        <div class="project-title-group">
+          <div class="project-num">03</div>
+          <div>
+            <div class="project-tag">Business Intelligence &amp; RFM</div>
+            <h2>Customer Churn &amp; E-Commerce Sales Trend Analysis</h2>
+          </div>
+        </div>
+        <a class="status-pill" href="project_03_sales_trend_analysis/index.html" style="text-decoration:none;">Open Project 03 Page ↗</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Total Revenue</div>
+          <div class="kpi-value">$1.27M</div>
+          <div class="kpi-sub">+2.41% YoY growth</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total Profit</div>
+          <div class="kpi-value">$415.7K</div>
+          <div class="kpi-sub">32.83% gross margin</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Avg Order Value</div>
+          <div class="kpi-value">$422.03</div>
+          <div class="kpi-sub">Peak: Dec 2024 ($88.4K)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Customer Churn</div>
+          <div class="kpi-value">45.57%</div>
+          <div class="kpi-sub warn">&gt;120 days inactive</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <figure class="chart-card tall" data-caption="Monthly E-Commerce Revenue, 3-Month Rolling Trend &amp; Profit (2024–2025)">
+          <img src="project_03_sales_trend_analysis/outputs/01_monthly_revenue_trend.png" alt="Monthly revenue trend" />
+          <figcaption class="chart-caption"><strong>Monthly Revenue Trend</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card tall" data-caption="Pivot Table Heatmap — Revenue ($K) by Region × Category">
+          <img src="project_03_sales_trend_analysis/outputs/02_segment_region_pivot_heatmap.png" alt="Region category pivot heatmap" />
+          <figcaption class="chart-caption"><strong>Region × Category Pivot</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card tall" data-caption="Total Revenue &amp; Profit by Product Category">
+          <img src="project_03_sales_trend_analysis/outputs/03_category_revenue_profit.png" alt="Category revenue and profit" />
+          <figcaption class="chart-caption"><strong>Category Revenue vs. Profit</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card tall" data-caption="Customer Retention &amp; Churn Risk Overview">
+          <img src="project_03_sales_trend_analysis/outputs/04_customer_churn_analysis.png" alt="Customer churn analysis" />
+          <figcaption class="chart-caption"><strong>Churn Risk Distribution</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="rec-grid">
+        <div class="rec-item">
+          <strong>1. 90-Day Win-Back Campaign</strong>
+          <p>Trigger reminders at Day 60 and 10% loyalty offers at Day 90 before customers cross the 120-day churn threshold.</p>
+        </div>
+        <div class="rec-item">
+          <strong>2. Bundle High-Margin Software</strong>
+          <p>Electronics leads revenue while Software drives peak profit. Bundle licenses to push margins above 32.8%.</p>
+        </div>
+        <div class="rec-item">
+          <strong>3. Q4 Seasonality Readiness</strong>
+          <p>Lock inventory 6–8 weeks ahead of December peak ($88.4K) and front-load retargeting ads in October.</p>
+        </div>
+        <div class="rec-item">
+          <strong>4. Protect Enterprise Accounts</strong>
+          <p>North region and Enterprise ($5,316 avg LTV) lead performance — add proactive check-ins past 60 days idle.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PROJECT 04: MACHINE LEARNING
+         ================================================================ -->
+    <section class="project-card" id="p04" data-project="p04">
+      <div class="project-header">
+        <div class="project-title-group">
+          <div class="project-num">04</div>
+          <div>
+            <div class="project-tag">Scikit-Learn Pipelines</div>
+            <h2>First Machine Learning Classifier &amp; Regressor</h2>
+          </div>
+        </div>
+        <a class="status-pill" href="project_04_ml_classifier/index.html" style="text-decoration:none;">Open Project 04 Page ↗</a>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="table-card">
+          <h3>Part A — Classification (Titanic Survival)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">Accuracy</th>
+                <th class="num">F1</th>
+                <th class="num">ROC-AUC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>Logistic Regression ★</td>
+                <td class="num">0.8280</td>
+                <td class="num">0.7907</td>
+                <td class="num">0.8909</td>
+              </tr>
+              <tr>
+                <td>Random Forest</td>
+                <td class="num">0.8280</td>
+                <td class="num">0.7652</td>
+                <td class="num">0.8889</td>
+              </tr>
+              <tr>
+                <td>Decision Tree</td>
+                <td class="num">0.8025</td>
+                <td class="num">0.7480</td>
+                <td class="num">0.8522</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <h3>Part B — Regression (House Price Prediction)</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">RMSE</th>
+                <th class="num">MAE</th>
+                <th class="num">R²</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td>Linear Regression ★</td>
+                <td class="num">$26,635</td>
+                <td class="num">$20,757</td>
+                <td class="num">0.9552</td>
+              </tr>
+              <tr>
+                <td>Decision Tree Regressor</td>
+                <td class="num">$60,053</td>
+                <td class="num">$48,333</td>
+                <td class="num">0.7723</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <figure class="chart-card tall" data-caption="Confusion Matrix &amp; Classifier Performance Comparison">
+          <img src="project_04_ml_classifier/outputs/01_classification_confusion_matrix.png" alt="Confusion matrix and classifier comparison" />
+          <figcaption class="chart-caption"><strong>Confusion Matrix &amp; Comparison</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+        <figure class="chart-card tall" data-caption="Actual vs. Predicted House Prices &amp; Residual Distribution">
+          <img src="project_04_ml_classifier/outputs/02_house_price_regression.png" alt="House price regression plots" />
+          <figcaption class="chart-caption"><strong>Actual vs. Predicted &amp; Residuals</strong><span>Zoom ↗</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PROJECT 05: STREAMLIT ML WEB APP
+         ================================================================ -->
+    <section class="project-card" id="p05" data-project="p05">
+      <div class="project-header">
+        <div class="project-title-group">
+          <div class="project-num">05</div>
+          <div>
+            <div class="project-tag">Interactive Deployment</div>
+            <h2>Streamlit Interactive ML Web App</h2>
+          </div>
+        </div>
+        <a class="status-pill" href="project_05_streamlit_ml_app/index.html" style="text-decoration:none;">Open Project 05 Page ↗</a>
+      </div>
+
+      <p style="color:var(--text-muted); margin-bottom:14px;">
+        Deploys both trained Scikit-Learn pipelines (loaded via <code>joblib</code>) into a custom-styled Streamlit
+        web interface with real-time sliders, probability progress bars, house price confidence bands, and an
+        interactive model evaluation tab.
+      </p>
+
+      <div class="feature-pills">
+        <span class="pill">Custom HTML &amp; CSS UI</span>
+        <span class="pill">Titanic Survival Tab</span>
+        <span class="pill">House Price Estimator Tab</span>
+        <span class="pill">Model Evaluation Tab</span>
+        <span class="pill">joblib Serialization</span>
+      </div>
+
+      <div class="cmd-box">
+        <code id="launchCmd">py -m streamlit run project_05_streamlit_ml_app/app.py</code>
+        <button class="copy-btn" id="copyCmd" type="button">Copy Command</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Chart preview">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-footer">
+        <span id="lightboxCaption"></span>
+        <button class="lightbox-close" id="lightboxClose" type="button">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Data Science &amp; Machine Learning Portfolio Dashboard • Built with HTML5, CSS3, Pandas, Seaborn, Scikit-Learn &amp; Streamlit
+  </footer>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      themeToggle.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+    });
+
+    // Project filter tabs
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          card.classList.toggle("hidden", target !== "all" && card.dataset.project !== target);
+        });
+      });
+    });
+
+    // Chart lightbox zoom
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    document.querySelectorAll(".chart-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = card.dataset.caption || img.alt;
+        lightbox.classList.add("open");
+      });
+    });
+
+    const closeLightbox = () => lightbox.classList.remove("open");
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Copy Streamlit launch command
+    const copyBtn = document.getElementById("copyCmd");
+    copyBtn.addEventListener("click", async () => {
+      const cmd = document.getElementById("launchCmd").textContent;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(() => (copyBtn.textContent = "Copy Command"), 1800);
+      } catch {
+        copyBtn.textContent = "Select & Copy";
+      }
+    });
+  </script>
+</body>
+</html>
